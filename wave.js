@@ -1,6 +1,6 @@
 'use strict';
 // One wave for the whole page. Its lines are always the same; scrolling only tells them where to stand:
-// across the screen, around the record, and at last in one silent line.
+// across the screen, around the record and the trackpad, and at last in one silent line.
 const wave = (() => {
   const canvas = document.getElementById('wave'), c = canvas.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
   const TAU = Math.PI * 2, clamp = v => v < 0 ? 0 : v > 1 ? 1 : v, ease = v => v * v * (3 - 2 * v), mix = (a, b, t) => a + (b - a) * t;
@@ -40,6 +40,7 @@ const wave = (() => {
   const stages = [
     { of: () => rect($('open-sea')), stand: across },
     { of: () => rect($('disc')), stand: album },
+    { of: () => rect($('glass')), stand: around },
     { of: () => rect($('silence')), stand: silent },
   ];
 
@@ -92,7 +93,7 @@ const wave = (() => {
       if (pointer && !still.matches) long *= 1 + .7 * Math.exp(-(((x - pointer[0]) ** 2 + (y - pointer[1]) ** 2) / 14000));
       if (y < -long || y > H + long) continue;
       // Quiet lines are gray. Loud ones take the colors of the song.
-      const hot = Math.max(clamp((a - .1) * 2.4), both.lit || 0), warm = clamp(1 - Math.abs(u - .5) * 1.9), quiet = k === 1 ? way : 0;
+      const hot = Math.max(clamp((a - .1) * 2.4), both.lit || 0), warm = clamp(1 - Math.abs(u - .5) * 1.9), quiet = k === 2 ? way : 0;
       const color = [0, 1, 2].map(n => Math.round(mix(mix(104, 226, quiet * t), mix(tint.two[n], tint.one[n], warm), hot * (1 - quiet * t))));
       const dx = Math.cos(angle) * long / 2, dy = Math.sin(angle) * long / 2, ink = color.join();
       // On the way from one place to the next they step back, so words stay easy to read.

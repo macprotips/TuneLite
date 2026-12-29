@@ -124,6 +124,27 @@
   $('looks').addEventListener('click', e => { const look = e.target.closest('button')?.dataset.look; if (look) wear(look); });
   $('disc').addEventListener('click', () => { come(); open(true); });
 
+  // The trackpad. The fingers come by themselves while it is in view, and at once when it is clicked.
+  const hands = { 4: [[30, 53], [43, 37], [57, 34], [71, 45]], 5: [[21, 74], [33, 47], [46, 32], [60, 30], [74, 42]] };
+  let fingers = 4, times = 1, gesture = 0, inView = false;
+  const wait = ms => new Promise(done => setTimeout(done, ms));
+  const setHand = () => [...$('glass').children].forEach((dot, i) => { const spot = hands[fingers][i]; dot.classList.toggle('on', !!spot); if (spot) { dot.style.setProperty('--x', spot[0]); dot.style.setProperty('--y', spot[1]); } });
+  const tapPad = async () => {
+    const mine = ++gesture, gone = () => mine !== gesture;
+    $('pad').classList.remove('down'); $('mini-search').classList.remove('on'); await wait(320); if (gone()) return;
+    for (let n = 0; n < times; n++) {
+      $('pad').classList.add('down'); wave.tap(); await wait(190); if (gone()) return;
+      $('pad').classList.remove('down'); if (n + 1 < times) await wait(190); if (gone()) return;
+    }
+    $('mini-search').classList.add('on'); await wait(2600); if (gone()) return;
+    if (still.matches) return; // Shown once is enough there.
+    $('mini-search').classList.remove('on'); await wait(1300); if (!gone() && inView) tapPad();
+  };
+  $('taps').addEventListener('click', e => { const button = e.target.closest('button'); if (!button) return; fingers = +button.dataset.fingers; times = +button.dataset.times; setGesture(); tapPad(); });
+  const setGesture = () => { $('taps').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.fingers === fingers && +b.dataset.times === times)); setHand(); };
+  $('pad').addEventListener('click', tapPad); setGesture();
+  new IntersectionObserver(([entry]) => { const now = entry.isIntersecting; if (now === inView) return; inView = now; if (now) tapPad(); else { gesture++; $('pad').classList.remove('down'); $('mini-search').classList.remove('on'); } }, { threshold: .9 }).observe($('glass'));
+
   const share = () => Math.min(place() / songs[now].length, 1);
   const turn = () => { $('record').style.rotate = (scrollY * .12 + place() * 40) % 360 + 'deg'; $('line').style.transform = $('cardLine').style.transform = 'scaleX(' + share() + ')'; };
   const run = () => { turn(); if (playing && !still.matches) requestAnimationFrame(run); };
