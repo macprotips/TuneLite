@@ -13,7 +13,10 @@ header, main, footer { position: relative; }
 
 header { display: flex; justify-content: space-between; align-items: center; height: 72px; padding: 0 var(--side); font-size: 15px; }
 .name { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; letter-spacing: -.015em; color: inherit; }
-.soon { color: var(--soft); }
+.get { display: inline-block; padding: 8px 15px; border-radius: 10px; background: var(--ink); color: var(--ground); font-weight: 550; font-size: 15px; line-height: 20px; letter-spacing: -.01em; text-decoration: none; transition: background-color .15s; }
+.get:hover { background: #fff; } .get:active { background: #cfcfd4; }
+.get.big { margin-top: 36px; padding: 14px 24px; border-radius: 14px; font-size: 18px; line-height: 24px; }
+.last small { margin-top: 14px; font-size: 14px; color: var(--soft); }
 h1, h2 { font-weight: 600; letter-spacing: -.045em; line-height: 1; text-wrap: balance; }
 h1 { font-size: clamp(42px, min(6.1vw, 10vh), 92px); }
 h2 { font-size: clamp(38px, 5.6vw, 84px); max-width: 10em; }
