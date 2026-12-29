@@ -9,12 +9,12 @@ const band = (() => {
     { bpm: 76, chords: [[52, 59, 64, 68], [49, 56, 61, 64], [57, 61, 64, 68], [59, 63, 66, 71]], lead: '0---2---3---1-2-', kick: 'x---------------', snare: '----------------', hat: '--------x-------', wave: 'sine', soft: 1.3 },
     { bpm: 126, chords: [[50, 57, 62, 66], [57, 61, 64, 69], [47, 54, 59, 62], [55, 59, 62, 67]], lead: '3-2-3-0-3-2-1-0-', kick: 'x---x---x---x---', snare: '----x-------x---', hat: '--x---x---x---xx', wave: 'triangle', soft: .9 },
   ];
-  let ctx, out, song, noise, timer, tune = tunes[0], from = 0, step = 0, volume = .6;
+  let ctx, out, ear, song, noise, timer, tune = tunes[0], from = 0, step = 0, volume = .6;
 
   const wake = () => {
     if (ctx) return ctx.resume();
     ctx = new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createGain(); out.gain.value = volume;
-    const press = ctx.createDynamicsCompressor(); out.connect(press).connect(ctx.destination);
+    const press = ctx.createDynamicsCompressor(); ear = ctx.createAnalyser(); ear.fftSize = 512; ear.smoothingTimeConstant = .72; out.connect(press).connect(ear).connect(ctx.destination);
     noise = ctx.createBuffer(1, ctx.sampleRate / 4, ctx.sampleRate); const data = noise.getChannelData(0); for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
     ctx.resume();
   };
@@ -41,6 +41,8 @@ const band = (() => {
     },
     stop(slowly = .05) { clearInterval(timer); if (!song) return; const old = song; song = null; old.gain.setTargetAtTime(0, ctx.currentTime, slowly / 3); setTimeout(() => old.disconnect(), slowly * 1000 + 150); },
     turn(to) { volume = to * to; if (ctx) out.gain.setTargetAtTime(volume, ctx.currentTime, .03); },
+    // How loud each pitch is right now. False when there is nothing to hear.
+    hear(list) { if (!ear || !volume) return false; ear.getByteFrequencyData(list); return true; },
     beat: i => tunes[i].bpm / 60,
   };
 })();

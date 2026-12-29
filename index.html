@@ -9,69 +9,77 @@
 <meta property="og:description" content="Music, the moment you think of it.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://macprotips.github.io/TuneLite/">
-<meta property="og:image" content="https://macprotips.github.io/TuneLite/share.jpg">
+<meta property="og:image" content="https://macprotips.github.io/TuneLite/share.jpg?2">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffe2d9">
+<meta name="theme-color" content="#08080a">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?4">
 </head>
 <body>
-<div class="hero" id="hero">
-  <header>
-    <span class="name"><img src="icon.png" width="36" height="36" alt="">TuneLite</span>
-    <span class="soon">Coming soon for Mac</span>
-  </header>
-  <div class="words">
-    <h1>Music, the moment you think of it.</h1>
-    <p>TuneLite is a search bar for Apple Music and Spotify. Press ⌥⇧Space in any app, type a few letters, and the song is playing.</p>
-  </div>
-  <div class="stage" id="stage">
-    <canvas id="wave" aria-hidden="true"></canvas>
-    <section class="panel" id="panel" aria-label="Try TuneLite">
-      <div class="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-        <input id="field" type="text" placeholder="Try it. Start typing" aria-label="Search the songs on this page, or type a command" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="true" aria-controls="rows">
-      </div>
-      <div class="rows" id="rows" role="listbox" aria-label="Results"></div>
-      <div class="player">
-        <canvas class="art" id="art" width="88" height="88" aria-hidden="true"></canvas>
-        <div class="song"><b id="title"></b><span id="artist"></span></div>
-        <button id="toggle" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="sign"/></svg></button>
-        <button id="next" type="button" aria-label="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5v13L12 12zM12 5.5v13L21 12z"/></svg></button>
-        <i class="line"><i id="line"></i></i>
-      </div>
-    </section>
-    <button class="open" id="open" type="button" hidden>Open search <kbd>⌥⇧Space</kbd></button>
-  </div>
-</div>
-
+<canvas id="wave" aria-hidden="true"></canvas>
+<header>
+  <span class="name"><img src="icon.png" width="30" height="30" alt="">TuneLite</span>
+  <span class="soon">Coming soon for Mac</span>
+</header>
 <main>
+  <section class="first">
+    <h1>Music, the moment you think of it.</h1>
+    <p>A search bar for Apple Music and Spotify. Press ⌥⇧Space in any app, type a few letters, and the song is playing.</p>
+    <div class="spot" id="open-sea"></div>
+  </section>
+
+  <section class="try">
+    <h2>A few letters are enough.</h2>
+    <p>It forgives misspellings and remembers what you pick. Try a song here, or type pause, volume 40 or sleep 30.</p>
+    <div class="stage" id="stage">
+      <div class="panel" id="panel" role="group" aria-label="Try TuneLite">
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <input id="field" type="text" placeholder="Search" aria-label="Search the songs on this page, or type a command" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="true" aria-controls="rows">
+        </div>
+        <div class="rows" id="rows" role="listbox" aria-label="Results"></div>
+        <div class="player">
+          <canvas class="art" id="art" width="88" height="88" aria-hidden="true"></canvas>
+          <div class="song"><b id="title"></b><span id="artist"></span></div>
+          <button id="toggle" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="sign"/></svg></button>
+          <button id="next" type="button" aria-label="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5v13L12 12zM12 5.5v13L21 12z"/></svg></button>
+          <i class="line"><i id="line"></i></i>
+        </div>
+      </div>
+      <button class="open" id="open" type="button" hidden>Open search <kbd>⌥⇧Space</kbd></button>
+    </div>
+  </section>
+
   <section class="desk">
-    <h2 id="looks">Keep the album on your desktop as a <span><button type="button" data-look="cover">cover</button>,</span> a <span><button type="button" data-look="record">record</button>,</span> a <button type="button" data-look="small">wave</button> or a <span><button type="button" data-look="card">card</button>.</span></h2>
-    <button class="album" id="album" type="button" aria-label="Open search">
-      <canvas id="cover" width="800" height="800"></canvas>
-      <span class="record" id="record"><canvas id="label" width="320" height="320"></canvas></span>
-      <canvas id="small"></canvas>
-      <span class="card" id="card"><canvas id="mini" width="240" height="240"></canvas><span><b id="cardTitle"></b><small id="cardArtist"></small><i class="line"><i id="cardLine"></i></i></span></span>
-    </button>
+    <div>
+      <h2>The album stays on your desktop.</h2>
+      <p>As a record, a cover, a card, or a sound wave in the album’s own colors. Click it to search again.</p>
+    </div>
+    <button class="disc" id="disc" type="button" aria-label="Open search"><span id="record"><canvas id="label" width="360" height="360"></canvas></span></button>
   </section>
-  <section>
-    <h2 id="orders">Type <span><button type="button">pause</button>,</span> <span><button type="button">next</button>,</span> <span><button type="button">volume 40</button>,</span> <button type="button" id="mute">mute</button> or <span><button type="button">sleep 30</button>,</span> and that’s what happens.</h2>
+
+  <section class="queue">
+    <h2>Line up what’s next.</h2>
+    <p>Add a few songs in the middle of an album. When they’re done, the album carries on.</p>
+    <ol id="lanes"></ol>
   </section>
-  <section class="more">
-    <p>TuneLite works with the Apple Music or Spotify app you already have. Queue a few songs in the middle of an album, and the album carries on afterward. There’s no account and no tracking, and what it learns about your taste stays on your Mac.</p>
+
+  <section class="last">
+    <h2>Then it gets out of the way.</h2>
+    <div class="spot" id="silence"></div>
+    <p>TuneLite works with the Apple Music or Spotify app you already have. No account, no ads, no tracking.</p>
   </section>
 </main>
-
 <footer>
   <p>Needs macOS 26 or later. <a href="privacy.html">Privacy</a></p>
-  <p>© 2026 macprotips. Not made by or connected to Apple or Spotify. The songs, artists and covers on this page are made up.</p>
+  <p>© 2026 macprotips. Not made by or connected to Apple or Spotify. The songs on this page are made up.</p>
 </footer>
 <div class="night" id="night" hidden><button type="button" id="wake">Good night. Wake me up.</button></div>
 <p class="unseen" id="say" role="status"></p>
-<script src="covers.js"></script>
-<script src="sound.js"></script>
-<script src="script.js"></script>
+<script src="covers.js?3"></script>
+<script src="sound.js?3"></script>
+<script src="wave.js?3"></script>
+<script src="script.js?4"></script>
 </body>
 </html>
