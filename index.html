@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#08080a">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="touch-icon.png">
-<link rel="stylesheet" href="style.css?4">
+<link rel="stylesheet" href="style.css?10">
 </head>
 <body>
 <canvas id="wave" aria-hidden="true"></canvas>
@@ -26,17 +26,12 @@
   <section class="first">
     <h1>Music, the moment you think of it.</h1>
     <p>A search bar for Apple Music and Spotify. Press ⌥⇧Space in any app, type a few letters, and the song is playing.</p>
-    <div class="spot" id="open-sea"></div>
-  </section>
-
-  <section class="try">
-    <h2>A few letters are enough.</h2>
-    <p>It forgives misspellings and remembers what you pick. Try a song here, or type pause, volume 40 or sleep 30.</p>
     <div class="stage" id="stage">
+      <div class="spot" id="open-sea"></div>
       <div class="panel" id="panel" role="group" aria-label="Try TuneLite">
         <div class="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-          <input id="field" type="text" placeholder="Search" aria-label="Search the songs on this page, or type a command" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="true" aria-controls="rows">
+          <input id="field" type="text" placeholder="Try “red shift” or “pause”" aria-label="Search the songs on this page, or type a command" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="true" aria-controls="rows">
         </div>
         <div class="rows" id="rows" role="listbox" aria-label="Results"></div>
         <div class="player">
@@ -54,15 +49,17 @@
   <section class="desk">
     <div>
       <h2>The album stays on your desktop.</h2>
-      <p>As a record, a cover, a card, or a sound wave in the album’s own colors. Click it to search again.</p>
+      <p>Pick a style and put it anywhere. Click it to search again.</p>
+      <div class="looks" id="looks" role="group" aria-label="Style">
+        <button type="button" data-look="record">Record</button><button type="button" data-look="cover">Cover</button><button type="button" data-look="card">Card</button><button type="button" data-look="bars">Wave</button>
+      </div>
     </div>
-    <button class="disc" id="disc" type="button" aria-label="Open search"><span id="record"><canvas id="label" width="360" height="360"></canvas></span></button>
-  </section>
-
-  <section class="queue">
-    <h2>Line up what’s next.</h2>
-    <p>Add a few songs in the middle of an album. When they’re done, the album carries on.</p>
-    <ol id="lanes"></ol>
+    <button class="disc" id="disc" type="button" aria-label="Open search">
+      <span id="record"><canvas id="label" width="360" height="360"></canvas></span>
+      <canvas id="cover" width="800" height="800"></canvas>
+      <span id="card"><canvas id="mini" width="240" height="240"></canvas><span><b id="cardTitle"></b><small id="cardArtist"></small><i class="line"><i id="cardLine"></i></i></span></span>
+      <span id="bars"></span>
+    </button>
   </section>
 
   <section class="last">
@@ -77,9 +74,8 @@
 </footer>
 <div class="night" id="night" hidden><button type="button" id="wake">Good night. Wake me up.</button></div>
 <p class="unseen" id="say" role="status"></p>
-<script src="covers.js?3"></script>
-<script src="sound.js?3"></script>
-<script src="wave.js?3"></script>
-<script src="script.js?4"></script>
+<script src="covers.js?10"></script>
+<script src="wave.js?10"></script>
+<script src="script.js?10"></script>
 </body>
 </html>

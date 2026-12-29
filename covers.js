@@ -19,11 +19,11 @@ const songs = (() => {
     weave(c, ink) { c.strokeStyle = ink; c.lineWidth = 2.6; for (let i = 0; i < 26; i++) { c.beginPath(); for (let x = 0; x <= S; x += 5) c.lineTo(x, 200 + Math.sin(x / S * TAU * 1.05 + i * .11) * (165 - i * 12.4)); c.stroke(); } },
   };
   return [
-    { title: 'Low Tide', artist: 'Marea Norte', length: 168, cover: 'ridges', one: '#ff7a66', two: '#a540ee' },
-    { title: 'Night Signal', artist: 'Halden', length: 192, cover: 'rings', one: '#7fdcff', two: '#3a63ff' },
-    { title: 'Afterglow', artist: 'Ivory Relay', length: 154, cover: 'bars', one: '#ffd27a', two: '#ff5a36' },
-    { title: 'Slow Orbit', artist: 'Okta Vale', length: 201, cover: 'dots', one: '#b9f7d8', two: '#1fa58f' },
-    { title: 'Red Shift', artist: 'Nera Sol', length: 176, cover: 'weave', one: '#ffa3c4', two: '#ef2f55' },
+    { title: 'Low Tide', beat: 1.55, artist: 'Marea Norte', length: 168, cover: 'ridges', one: '#ff7a66', two: '#a540ee' },
+    { title: 'Night Signal', beat: 1.75, artist: 'Halden', length: 192, cover: 'rings', one: '#7fdcff', two: '#3a63ff' },
+    { title: 'Afterglow', beat: 1.95, artist: 'Ivory Relay', length: 154, cover: 'bars', one: '#ffd27a', two: '#ff5a36' },
+    { title: 'Slow Orbit', beat: 1.25, artist: 'Okta Vale', length: 201, cover: 'dots', one: '#b9f7d8', two: '#1fa58f' },
+    { title: 'Red Shift', beat: 2.1, artist: 'Nera Sol', length: 176, cover: 'weave', one: '#ffa3c4', two: '#ef2f55' },
   ].map(song => {
     const own = document.createElement('canvas'); own.width = own.height = S; const c = own.getContext('2d');
     c.fillStyle = '#0d0d10'; c.fillRect(0, 0, S, S); c.lineCap = c.lineJoin = 'round'; covers[song.cover](c, blend(c, song.one, song.two));

@@ -9,17 +9,17 @@
   const place = () => playing ? position + (performance.now() - startedAt) / 1000 : position;
   const show = () => {
     const song = songs[now];
-    $('title').textContent = song.title; $('artist').textContent = song.artist;
-    ['art', 'label'].forEach(id => song.square($(id)));
+    $('title').textContent = song.title; $('artist').textContent = song.artist; $('cardTitle').textContent = song.title; $('cardArtist').textContent = song.artist;
+    ['art', 'label', 'cover', 'mini'].forEach(id => song.square($(id)));
     $('sign').setAttribute('d', playing ? signs.pause : signs.play); $('toggle').setAttribute('aria-label', playing ? 'Pause' : 'Play');
-    root.style.setProperty('--one', song.one); root.style.setProperty('--two', song.two); wave.play(playing, song, band.beat(now)); lanes();
+    root.style.setProperty('--one', song.one); root.style.setProperty('--two', song.two); wave.play(playing, song, song.beat);
     document.title = playing ? song.title + ' · TuneLite' : 'TuneLite'; run();
   };
-  const play = i => { if (i !== undefined) { now = i; position = 0; } startedAt = performance.now(); playing = true; band.play(now, position); show(); };
-  const pause = slowly => { position = place(); playing = false; band.stop(slowly); show(); };
+  const play = i => { if (i !== undefined) { now = i; position = 0; } startedAt = performance.now(); playing = true; show(); };
+  const pause = () => { position = place(); playing = false; show(); };
   const toggle = () => playing ? pause() : play();
   const skip = by => play((now + by + songs.length) % songs.length);
-  const loud = () => band.turn(muted ? 0 : volume / 100);
+  const loud = () => wave.turn(muted ? 0 : volume / 100);
 
   // Searching. A slip of the finger is forgiven, as in the app.
   const plain = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9 ]/g, '').trim();
@@ -41,7 +41,7 @@
     const all = [
       ['pause', signs.pause, 'Pause', songs[now].title, () => playing && pause()], ['play', signs.play, 'Play', songs[now].title, () => playing || play()],
       ['next', signs.next, 'Next song', songs[(now + 1) % songs.length].title, () => skip(1)], ['previous', signs.back, 'Previous song', songs[(now + songs.length - 1) % songs.length].title, () => skip(-1)],
-      ['mute', signs.mute, 'Mute', 'The music plays on without a sound', () => { muted = true; loud(); }], ['unmute', signs.sound, 'Unmute', 'Back to ' + volume + '%', () => { muted = false; loud(); }],
+      ['mute', signs.mute, 'Mute', 'The wave goes flat', () => { muted = true; loud(); }], ['unmute', signs.sound, 'Unmute', 'Back to ' + volume + '%', () => { muted = false; loud(); }],
       ['volume', signs.sound, number ? 'Volume ' + Math.min(number, 100) + '%' : 'Volume', number ? 'It was ' + volume + '%' : 'Add a number, like 40', () => { if (!number) return true; volume = Math.min(+number, 100); muted = false; loud(); }],
       ['sleep', signs.moon, number ? 'Sleep in ' + number + ' minutes' : 'Sleep', 'On this page it takes three seconds', sleep],
     ];
@@ -101,8 +101,8 @@
 
   // Good night
   let nap = null, napping = false;
-  function sleep() { napping = true; $('night').hidden = false; $('field').blur(); band.stop(3); nap = setTimeout(() => { if (playing) { pause(); } $('wake').focus(); }, 3000); }
-  const rise = () => { if (!napping) return false; napping = false; clearTimeout(nap); $('night').hidden = true; if (playing) { position = place(); startedAt = performance.now(); band.play(now, position); } return true; };
+  function sleep() { napping = true; $('night').hidden = false; $('field').blur(); nap = setTimeout(() => { if (playing) { pause(); } $('wake').focus(); }, 3000); }
+  const rise = () => { if (!napping) return false; napping = false; clearTimeout(nap); $('night').hidden = true; if (playing) { position = place(); startedAt = performance.now(); } return true; };
   $('night').addEventListener('click', rise);
 
   $('toggle').addEventListener('click', toggle); $('next').addEventListener('click', () => skip(1)); $('open').addEventListener('click', () => open(true));
@@ -119,21 +119,17 @@
     else if (e.key === ' ' && !inField && !onButton ) { e.preventDefault(); toggle(); }
   });
 
-  // The queue: what plays now, two songs that were added, and the album that carries on
-  const lanes = () => $('lanes').replaceChildren(...[0, 1, 2, 3].map(n => {
-    const song = songs[(now + n) % songs.length], line = document.createElement('li'), words = document.createElement('div'), title = document.createElement('b'), about = document.createElement('span'), lane = document.createElement('i'), time = document.createElement('time');
-    title.textContent = n === 3 ? 'The rest of the album' : song.title; about.textContent = n === 3 ? 'Carries on by itself' : song.artist; time.textContent = n === 3 ? '' : Math.floor(song.length / 60) + ':' + String(song.length % 60).padStart(2, '0');
-    words.append(title, about); line.append(words, lane, time); return line;
-  }));
-
+  // The album on the desktop, in all its styles
+  const wear = look => { ['record', 'cover', 'card', 'bars'].forEach(id => $(id).classList.toggle('on', id === look)); $('looks').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.look === look)); wave.wear(look); };
+  $('looks').addEventListener('click', e => { const look = e.target.closest('button')?.dataset.look; if (look) wear(look); });
   $('disc').addEventListener('click', () => { come(); open(true); });
 
   const share = () => Math.min(place() / songs[now].length, 1);
-  const turn = () => { $('record').style.rotate = (scrollY * .12 + place() * 40) % 360 + 'deg'; $('line').style.transform = 'scaleX(' + share() + ')'; };
+  const turn = () => { $('record').style.rotate = (scrollY * .12 + place() * 40) % 360 + 'deg'; $('line').style.transform = $('cardLine').style.transform = 'scaleX(' + share() + ')'; };
   const run = () => { turn(); if (playing && !still.matches) requestAnimationFrame(run); };
   addEventListener('scroll', () => { if (!playing) turn(); }, { passive: true });
   setInterval(() => { if (playing && !napping && place() >= songs[now].length) skip(1); }, 500); // Also while the page is hidden.
   addEventListener('resize', () => { if (moved[0] || moved[1]) move(0, 0); });
 
-  loud(); find(); show(); wave.start(share);
+  loud(); find(); show(); wave.start(); wear('record');
 }
